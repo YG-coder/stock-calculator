@@ -11,7 +11,12 @@ import { probabilityForContribution, requiredForProbability, type RequiredContri
 
 type Fields = Record<"seed" | "paths" | "years" | "initialBalance" | "monthlyAmount" | "expectedReturn" | "volatility" | "inflation" | "targetAmount" | "targetProbability", string> & { reportBasis: "nominal" | "real" };
 const INITIAL: Fields = { seed: "", paths: "10000", years: "", initialBalance: "", monthlyAmount: "", expectedReturn: "", volatility: "", inflation: "", targetAmount: "", targetProbability: "", reportBasis: "real" };
-const won = (v: number) => Number.isFinite(v) ? new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 0 }).format(Math.ceil(v)) : "-";
+function won(v: number) {
+  if (!Number.isFinite(v)) return "-";
+  const rounded = Math.ceil(v);
+  // 필요액보다 1원 미만 더 납입하는 경우에도 조정액이 -0원으로 보이지 않도록 한다.
+  return rounded === 0 ? "0" : new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 0 }).format(rounded);
+}
 const pct = (v: number) => Number.isFinite(v) ? `${(v * 100).toFixed(1)}%` : "-";
 
 export default function GoalProbabilityCalculator() {
