@@ -50,6 +50,11 @@ export default function TargetPriceCalculator() {
     };
   }, [buyPrice, targetRate]);
 
+  // 목표 수익률은 0보다 큰 값만 계산한다(0% 이하·손실 목표는 계산하지 않음). 그런 값이 들어오면 결과 대신 허용 범위를 알린다.
+  const rateText = targetRate.trim();
+  const rateOutOfRange =
+    rateText !== "" && rateText !== "-" && !rateText.endsWith(".") && !isPositive(parsePositiveExact(targetRate));
+
   return (
       <CalculatorLayout>
         <CalculatorCard
@@ -88,7 +93,11 @@ export default function TargetPriceCalculator() {
 
         <ResultCard
             title="목표가 계산 결과"
-            emptyMessage="값을 입력하면 결과가 표시됩니다."
+            emptyMessage={
+              rateOutOfRange
+                ? "목표 수익률은 0%보다 큰 값으로 입력해 주세요."
+                : "값을 입력하면 결과가 표시됩니다."
+            }
             isValid={result.valid}
         >
           <ResultHighlight
