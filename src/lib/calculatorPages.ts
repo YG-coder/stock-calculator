@@ -628,12 +628,12 @@ export const calculatorPages: Record<string, CalculatorPageConfig> = {
             "손절폭을 기준으로 이론 배율과 주문 금액을 계산하며, 투자 원금의 일정 비율을 리스크로 설정해 실제 거래소 주문 금액(명목가치)을 확인할 수 있습니다.",
         exampleTitle: "레버리지 진입 계산 예시",
         exampleBody:
-            `예를 들어 진입가가 ${num(CRYPTO_ENTRY_BASIC.inputs.entryPrice)} USDT이고 손절가가 ${num(CRYPTO_ENTRY_BASIC.inputs.stopPrice)} USDT라면 손절폭은 ${CRYPTO_ENTRY_BASIC.expected["손절폭"]}%입니다. 이 경우 이론 배율은 ${CRYPTO_ENTRY_BASIC.expected["이론 배율"]}배가 되며, 투자 원금이 ${num(CRYPTO_ENTRY_BASIC.inputs.seed)} USDT이고 리스크 비율을 ${CRYPTO_ENTRY_BASIC.inputs.riskPercent}%로 잡으면 리스크 금액은 ${CRYPTO_ENTRY_BASIC.expected["리스크 금액"]} USDT입니다. 주문 명목가치는 ${CRYPTO_ENTRY_BASIC.expected["이론 배율"]}배 × ${CRYPTO_ENTRY_BASIC.expected["리스크 금액"]} USDT로 계산되어 ${CRYPTO_ENTRY_BASIC.expected["주문 명목가치"]} USDT가 되고, 손익비를 ${CRYPTO_ENTRY_BASIC.inputs.rewardRatio}로 넣으면 익절가는 진입가 + (진입가 − 손절가) × ${CRYPTO_ENTRY_BASIC.inputs.rewardRatio} = ${CRYPTO_ENTRY_BASIC.expected["익절가"]} USDT입니다. 수수료·펀딩비·슬리피지는 반영하지 않은 값입니다. 다만 이론 배율이 높아질수록 작은 가격 변동으로도 청산이 발생할 수 있으므로 실제로는 더 낮은 배율을 사용하는 것이 일반적입니다.`,
+            `예를 들어 진입가가 ${num(CRYPTO_ENTRY_BASIC.inputs.entryPrice)} USDT이고 손절가가 ${num(CRYPTO_ENTRY_BASIC.inputs.stopPrice)} USDT라면 손절폭은 ${CRYPTO_ENTRY_BASIC.expected["손절폭"]}%입니다. 이 경우 이론 배율은 ${CRYPTO_ENTRY_BASIC.expected["이론 배율"]}배가 되며, 투자 원금이 ${num(CRYPTO_ENTRY_BASIC.inputs.seed)} USDT이고 리스크 비율을 ${CRYPTO_ENTRY_BASIC.inputs.riskPercent}%로 잡으면 리스크 금액은 ${CRYPTO_ENTRY_BASIC.expected["리스크 금액"]} USDT입니다. 주문 명목가치는 ${CRYPTO_ENTRY_BASIC.expected["이론 배율"]}배 × ${CRYPTO_ENTRY_BASIC.expected["리스크 금액"]} USDT로 계산되어 ${CRYPTO_ENTRY_BASIC.expected["주문 명목가치"]} USDT가 되고, 손익비를 ${CRYPTO_ENTRY_BASIC.inputs.rewardRatio}로 넣으면 익절가는 진입가 + (진입가 − 손절가) × ${CRYPTO_ENTRY_BASIC.inputs.rewardRatio} = ${CRYPTO_ENTRY_BASIC.expected["익절가"]} USDT입니다. 수수료·펀딩비·슬리피지는 반영하지 않은 값입니다. 이 예시에서 주문 명목가치는 투자 원금의 5배입니다. 이론 배율 100배와 구분하세요.`,
         faqs: [
             {
                 question: "왜 손절폭이 1%면 이론 배율이 100배가 되나요?",
                 answer:
-                    "이 계산기는 손절폭이 1%일 때 100배 레버리지 기준으로 자본이 모두 소진되는 구조를 기준으로 배율을 역산합니다. 실제 거래에서는 슬리피지와 수수료를 고려해 이론 배율보다 낮은 값을 사용하는 것이 안전합니다.",
+                    "주문 명목가치의 1%가 입력한 리스크 금액이 되려면 명목가치는 리스크 금액의 100배여야 합니다. 이 배수는 손절가에서 정확히 체결되고 거래 비용이 없다고 가정한 값입니다. 실제 손실은 더 커질 수 있습니다.",
             },
             {
                 question: "주문 명목가치는 실제 거래소에 넣는 금액인가요?",

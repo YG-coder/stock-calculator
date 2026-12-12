@@ -238,7 +238,7 @@ export default function CryptoEntryCalculator() {
 
             <ResultCard
                 title="100배 진입 계산 결과"
-                emptyMessage="진입가, 손절가, 투자 원금, 리스크 비율, 손익비를 입력하면 결과가 계산됩니다."
+                emptyMessage="진입가, 손절가, 투자 원금, 리스크 비율, 손익비를 입력해 주세요. 롱 전용이므로 손절가는 진입가보다 낮아야 하며 리스크 비율은 0% 초과 100% 미만입니다."
                 isValid={result.valid}
             >
                 <CommaBreaks>
@@ -276,9 +276,9 @@ export default function CryptoEntryCalculator() {
                 </div>
 
                 <p className="mt-4 text-xs leading-relaxed text-slate-500">
-                    이론 배율은 손절폭(%)으로 100을 나눈 값으로, 손절 시 투자 원금 대비 손실이 입력한 리스크
-                    비율과 같아지는 최대 배율입니다. 거래소가 지원하는 최대 배율을 넘을 수 있고 수수료·
-                    슬리피지가 반영되지 않으므로, 실제 진입은 이보다 낮은 배율을 사용하세요.
+                    이론 배율은 100을 손절폭(%)으로 나눈 값입니다. 리스크 금액에 이 값을 곱하면 주문 명목가치가 됩니다.
+                    투자 원금 대비 주문 규모는 주문 명목가치를 투자 원금으로 나눠 확인하세요.
+                    거래소의 허용 배율이나 실제 청산가는 이 계산으로 알 수 없습니다.
                 </p>
             </ResultCard>
 
